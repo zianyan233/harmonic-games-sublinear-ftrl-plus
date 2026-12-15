@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this manuscript, formalization or verification code."
+title: "Polynomial Last-Iterate Convergence in Harmonic Games"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - harmonic games
+  - last-iterate convergence
+  - follow-the-regularized-leader
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Polynomial Last-Iterate Convergence in Harmonic Games"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Independent preprint, 15 December 2026."

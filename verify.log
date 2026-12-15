@@ -1,0 +1,13 @@
+PASS 64/64 pure profiles, 768 deviations, uniform HG and zero sum
+PASS 12 mixed payoff polynomials from table, Lipschitz G=6, K=1, eta=1/128
+PASS Gram determinant and distance identity for arbitrary off-diagonal pairs
+PASS symbolic Extra-Step recurrence at arbitrary step h and limit coefficient 2
+PASS factor lower on [0,1/16], 5 exact Bernstein coefficients, min=0
+PASS factor upper on [0,1/16], 5 exact Bernstein coefficients, min=0
+PASS clock lower on [0,1/16], 10 exact Bernstein coefficients, min=0
+PASS clock upper on [0,1/16], 10 exact Bernstein coefficients, min=0
+PASS exact base n=0, squared-radius denominator bits=3
+PASS exact base n=1, squared-radius denominator bits=75
+PASS exact base n=2, squared-radius denominator bits=723
+PASS exact base n=3, squared-radius denominator bits=6555
+All exact checks passed.

@@ -1,0 +1,19 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474
+33ea48278f75152dc99b8b1ee32181e5de210a4cc5c0125869bfa4306e9015c0  HarmonicRates.lean
+lake build HarmonicRates
+ℹ [1011/1012] Built HarmonicRates (22s)
+info: HarmonicRates.lean:434:0: 'HarmonicRates.mixed_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:435:0: 'HarmonicRates.opponents_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:436:0: 'HarmonicRates.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:437:0: 'HarmonicRates.nash_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:438:0: 'HarmonicRates.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:439:0: 'HarmonicRates.stepsize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:440:0: 'HarmonicRates.convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:441:0: 'HarmonicRates.actual_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:442:0: 'HarmonicRates.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:443:0: 'HarmonicRates.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:444:0: 'HarmonicRates.clock_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:445:0: 'HarmonicRates.not_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicRates.lean:446:0: 'HarmonicRates.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1012 jobs).

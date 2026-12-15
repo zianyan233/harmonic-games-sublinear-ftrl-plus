@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174665}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Polynomial Last-Iterate Convergence in Harmonic Games},
+  pdfauthor={Yuanhongde Wang}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Polynomial last-iterate convergence in harmonic games}
+\fancyhead[R]{\small Y. Wang}
+\fancyfoot[C]{\thepage}
+\setlength{\headsep}{17pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\NE}{\mathcal N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gap}{\operatorname{Gap}}
+\newcommand{\FTRL}{\textup{FTRL}\textsuperscript{+}}
+\title{\vspace{-2.1em}\color{ink}\bfseries Polynomial Last-Iterate Convergence\\in Harmonic Games}
+\author{Yuanhongde Wang\\[-2pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{\small Independent preprint \quad $\cdot$ \quad 15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a six-player uniform harmonic game with two actions per player
+in which Extra-Step FTRL converges to Nash equilibrium at distance
+asymptotic to $(2\eta^2 n)^{-1/4}$ in signed-mean coordinates.
+The sum of unilateral deviation gains is of order $n^{-3/4}$.
+This disproves the linear-rate conjecture of Legacci, Mertikopoulos,
+Papadimitriou, Piliouras and Pradelski (NeurIPS 2024, \S5).
+The example uses zero initial scores, smooth strongly convex quadratic
+regularizers and a fixed learning rate below the published threshold.
+Three pairs of players implement a planar rotation with angular speed
+equal to the squared radius. We determine the full Nash set and give
+finite-time bounds. A family with $4k+2$ players realizes the distance
+exponent $1/(4k)$ for each $k\ge1$, including with optimistic updates
+and entropic regularization.
+\end{abstract}
+
+\section{The rate question}
+
+Legacci et al.~\cite[Theorem 4]{legacci} prove convergence of
+extrapolated follow-the-regularized-leader (\FTRL) to the Nash set in
+harmonic games. They conjecture a linear rate in \cite[\S5, p.~10]{legacci}.
+We test even the guarantee that there are instance-dependent $C<\infty$
+and $0<\rho<1$ such that $\dist(p_n,\NE)\le C\rho^n$ for all large $n$.
+Here $p_n$ denotes the base profile after $n$ updates, and $\NE$ the full
+set of mixed Nash equilibria. All norms on this fixed finite-dimensional
+space yield the same answer to this question. A geometric bound on any
+fixed positive power of the distance would also suffice. The regret and
+empirical coarse correlated equilibrium guarantees in \cite{legacci}
+concern different quantities.
+
+We group players into pairs. In a binary game each player's mixed
+strategy is specified by the mean $x\in[-1,1]$ of a sign, with probability
+vector $p(x)=((1-x)/2,(1+x)/2)$. Throughout, distances refer to Euclidean
+distance in the vector of means. For concatenated probability vectors
+this distance is divided by $\sqrt2$. Write $\gap$ for the sum over
+players of their largest possible unilateral improvements.
+
+\begin{theorem}\label{thm:main}
+In the six-player game of Section~\ref{sec:game}, the zero-score
+Extra-Step run of Section~\ref{sec:algo} at $\eta=1/128$ has distance
+$D_n=\dist(p_n,\NE)>0$ satisfying
+\begin{equation}\label{eq:bounds}
+  16+\tfrac12\eta^2 n\ \le\ D_n^{-4}\ \le\ 16+8\eta^2 n
+  \qquad(n\ge 0).
+\end{equation}
+In fact $D_n\sim(2\eta^2 n)^{-1/4}$ and
+$3D_n^3\le\gap(p_n)\le 3\sqrt2 D_n^3$.
+\end{theorem}
+
+The obstruction is a reachable equilibrium at which the payoff
+differences vanish to third order. Lazarsfeld et al.~\cite[Assumption 5,
+Remark 3.5 and Theorem 4.1]{laz} obtain linear rates under additional
+hypotheses, including nonsingularity of the effective stationarity map
+at its zeros. We explain the distinction in Section~\ref{sec:regularity}.
+
+\section{A game of three pairs}\label{sec:game}
+
+Write the six means in three blocks $a,b,c\in[-1,1]^2$.
+Let $J(x,y)=(-y,x)$. Define a field with one real coordinate per player by
+\begin{equation}\label{eq:field}
+ F(a,b,c)=\big(\ip bc\,Ja,\ \ip ca\,Jb,\ \ip ab\,Jc\big).
+\end{equation}
+For pure signs $\alpha\in\{-1,1\}^6$, set
+$u_i(\alpha)=\alpha_i F_i(\alpha)$. Each $F_i$ is a sum of products of
+distinct opponents' signs. Independence therefore gives the pure-action
+payoff vector $(-F_i,F_i)$ at any mixed profile of the opponents and
+expected payoff $x_i F_i$ at own mean $x_i$. For instance, the first
+player faces the scalar $-a_2(b_1 c_1+b_2 c_2)$.
+
+\paragraph{Harmonicity.}
+With unit weights on both actions, the definition of a uniform harmonic
+game in \cite[Definition 1]{legacci} is the identity
+\[
+ \sum_i\sum_{\beta\in\{-1,1\}}
+ \big(u_i(\alpha)-u_i(\beta,\alpha_{-i})\big)=0
+ \quad\text{for every pure }\alpha.
+\]
+The inner sum is $2\alpha_i F_i$. Within each pair the two contributions
+cancel by $\ip a{Ja}=0$. In particular, this is a zero-sum game with
+cancellation separately in each pair.
+
+\begin{lemma}\label{lem:nash}
+The Nash set is the union of the three sets $a=0$, $b=0$, $c=0$
+inside the strategy cube. In particular, for $z=(x,y)$ and $r=\norm z$,
+\begin{equation}\label{eq:distance}
+ \dist((z,z,z),\NE)=r,\qquad
+ \gap(z,z,z)=3r^2(|x|+|y|).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Player $i$ can secure $|F_i|$ by a pure deviation. The unilateral
+improvements are nonnegative and sum to $\sum_i |F_i|$ since the total
+expected payoff vanishes. Hence Nash is equivalent to $F=0$, including
+at the boundary. If one block is zero then all three fields vanish.
+Otherwise, vanishing requires three nonzero pairwise orthogonal vectors
+in $\R^2$, which is impossible. To reach the union from a diagonal
+profile one must erase at least one block, and erasing just one suffices.
+On that profile each field block is $r^2Jz$, giving the gap formula.
+\end{proof}
+
+\section{The precise learning rule}\label{sec:algo}
+
+Use the prior vector $b_*=(1/2,0)$ in each pair. For each player, with
+corresponding prior coordinate $\beta$, use
+\[
+ h_\beta(p(x))=\tfrac12(x-\beta)^2.
+\]
+The score vector is $(-q,q)$, so the choice rule maximizes
+$qx-h_\beta(p(x))$ over $[-1,1]$. The optimizer is $\beta+q$ clipped to
+that interval. Since $\norm{p(x)-p(y)}_1=|x-y|$, the regularizer is
+$1$-strongly convex in the individual $\ell^1$ norm. It is smooth on the
+whole simplex, satisfying (17) of \cite{legacci}. The prior is part of
+the regularizer. All initial scores, including the preceding half-step
+scores, are zero.
+
+Denote the simultaneous choice by $Q$ in mean coordinates. With $q_0=0$,
+the update is
+\begin{equation}\label{eq:algorithm}
+ p_n=Q(q_n),\quad
+ \widehat q_n=q_n+\eta F(p_n),\quad
+ \widehat p_n=Q(\widehat q_n),\quad
+ q_{n+1}=q_n+\eta F(\widehat p_n).
+\end{equation}
+Here $p_n$ is identified with its vector of means. This is precisely
+(13a), (14b) and (15) of \cite{legacci} with every $\lambda_i=1$.
+The last assignment uses $q_n$ as its origin. Our $n=0$ is their
+first base state.
+
+\paragraph{Learning-rate check.}
+Let $D$ bound the absolute changes of the six means. Each product of
+three coordinates changes by at most $3D$ by telescoping, so $G_i=6$
+works in (3) of \cite{legacci} for the dual $\ell^\infty$ payoff norm
+and the product Euclidean norm of individual $\ell^1$ distances.
+Each harmonic mass is $m_i=2$ and $K_i=1$. Thus
+\[
+ \eta=\frac1{128}<\frac1{96}
+ =\frac{m_iK_i}{2(N+2)\max_j m_jG_j},\qquad N=6.
+\]
+The proof below works for every $0<\eta\le1/96$.
+
+\section{Exact dynamics and proof of Theorem~\ref{thm:main}}
+
+Simultaneous permutation symmetry of the blocks preserves the diagonal.
+When the choices stay interior, each base block $z$ is the prior plus
+its score. Put $s=\norm z^2$, $v=\eta s$ and $t=v^2$.
+The proposed leading and next base blocks are then
+\begin{align}
+ w&=z+vJz,\qquad \norm w^2=s(1+t),\label{eq:lead}\\
+ z^+&=z+\eta\norm w^2Jw
+     =\big(1-t(1+t)\big)z+v(1+t)Jz.\label{eq:next}
+\end{align}
+The squared-radius factor is therefore
+\begin{equation}\label{eq:factor}
+ \norm{z^+}^2=s f(t),\qquad
+ f(t)=(1-t-t^2)^2+t(1+t)^2=1-t+t^2+3t^3+t^4 .
+\end{equation}
+
+\paragraph{No projection occurs.}
+Initially $s_0=1/4$. If $0<s\le1/4$ then $0<t\le1/16$,
+and on this interval
+\begin{equation}\label{eq:factorbound}
+ 1-t\le f(t)\le 1-t/2
+\end{equation}
+because $t+3t^2+t^3\le1/2$. In particular $\norm w^2\le17/64<1$
+and $0<\norm{z^+}^2\le s$. Both proposed blocks are strictly interior.
+Induction now validates \eqref{eq:lead}--\eqref{eq:factor} for the
+actual score recursion at all times. This also proves feasibility of
+the leading states without assuming it in the derivation.
+
+\paragraph{A quantity with bounded positive increments.}
+By Lemma~\ref{lem:nash}, $D_n^2=s_n$. For $t=\eta^2s_n^2$,
+\begin{equation}\label{eq:clock}
+ D_{n+1}^{-4}-D_n^{-4}
+ =\eta^2\,\frac{1-f(t)^2}{t f(t)^2}
+ =\eta^2\,\frac{(1-t-3t^2-t^3)(1+f(t))}{f(t)^2}.
+\end{equation}
+The multiplier of $\eta^2$ lies in $[1/2,8]$ by
+\eqref{eq:factorbound} and $1/2\le f(t)\le1$.
+Summing gives \eqref{eq:bounds}. Thus $t\to0$ and the multiplier
+tends to $2$. Averaging the increments gives
+$D_n^{-4}/n\to2\eta^2$. The gap estimates follow from
+\eqref{eq:distance} and $r\le |x|+|y|\le\sqrt2 r$, proving
+Theorem~\ref{thm:main}. \hfill$\square$
+
+The leading distance is $D_n\sqrt{1+t}$ and has the same asymptotic.
+The greatest single-player improvement is between one sixth of the sum
+and the sum. These observations exclude a geometric rate for either
+sequence of strategies and for either gap convention.
+
+\newpage
+\subsection{The singular limit}\label{sec:regularity}
+
+The full field is homogeneous cubic and its derivative at zero vanishes.
+In a neighborhood of the limiting score the response is affine.
+The span of payoff directions contains the diagonal plane because
+$F(z,z,z)$ ranges over all directions there. Thus the limiting score
+(the negative of the repeated prior) lies in the reachable affine score
+space generated by the payoff directions. Projection to effective scores
+keeps these antisymmetric directions. The derivative of the projected
+stationarity map there is zero on a space of positive dimension.
+Equivalently, along the diagonal the payoff residual is of order $r^3$
+while even the distance to the closest equilibrium is $r$.
+This is precisely where a first-order error bound breaks down.
+The example is outside the nonsingular setting of \cite{laz}.
+
+\section{Arbitrarily small polynomial exponents}\label{sec:family}
+
+The construction admits higher orders of vanishing. It also allows a
+common extrapolation coefficient anywhere in $[0,1]$. We give a separate
+local proof, so the exact six-player bounds do not depend on this extension.
+
+\begin{theorem}\label{thm:family}
+For every integer $k\ge1$ there is a uniform harmonic game with
+$4k+2$ binary players such that, for each common $\lambda\in[0,1]$
+and each sufficiently small fixed $\eta>0$, zero-score \FTRL\ admits
+runs with
+\[
+ D_n\sim(2k\eta^2 n)^{-1/(4k)},\qquad
+ \gap(p_n)=\Theta\big(n^{-(2k+1)/(4k)}\big).
+\]
+One can use either a quadratic regularizer or negative entropy, in
+each case with a linear term specifying an interior prior. The same
+distance asymptotic holds for the leading states.
+\end{theorem}
+
+\paragraph{Game.}
+Put $d=2k+1$ and use $d$ blocks $z_i\in[-1,1]^2$, with indices
+modulo $d$. Define block $i$ of the field by
+\begin{equation}\label{eq:family}
+ F^{(i)}(z_1,\ldots,z_d)
+   = Jz_i\prod_{j=1}^k \ip{z_{i+2j-1}}{z_{i+2j}} .
+\end{equation}
+Define the pure payoffs using the player's own sign as before. Every
+other block occurs once in the product, so the field is again
+multilinear in distinct opponents, and each pair's payoff sum is zero.
+This proves uniform harmonicity. Each scalar field coordinate is a
+signed sum of $2^k$ products of $d$ distinct means, so $G_i=d2^k$ works.
+Both regularizers below have $K_i=1$. Fix any
+$0<\eta\le[2(2d+2)d2^k]^{-1}$.
+
+\begin{lemma}\label{lem:highdist}
+On the diagonal $(z,\ldots,z)$ with $\norm z=r$, the exact distance to
+the full Nash set is $r$ and the gap is $d r^{d-1}\norm z_1$.
+\end{lemma}
+\begin{proof}
+As before, Nash is equivalent to vanishing of every field coordinate.
+Erasing one block kills the entire field. Conversely, at an equilibrium
+with every block nonzero, a factor in \eqref{eq:family} must vanish.
+For the corresponding two orthogonal blocks $a,b$, we have
+\[
+ \norm{a-z}^2+\norm{b-z}^2
+ =\norm{a+b-z}^2+\norm z^2-2\ip ab\ \ge\ r^2.
+\]
+An equilibrium with a zero block also costs at least $r^2$ in squared
+distance. The gap follows by summing the absolute values of the
+coordinates of the diagonal field $r^{d-1}Jz$ in each block.
+\end{proof}
+
+\newpage
+\paragraph{Choice maps and scores.}
+For the scalar mean $x$ let the regularizer be $h(x)-\beta x$,
+where $h(x)=x^2/2$ or
+$h(x)=\sum_{\sigma=\pm1}p_\sigma(x)\log p_\sigma(x)$, using
+$0\log 0=0$. In the latter case $h'(x)=\operatorname{arctanh}x$
+and $h''(x)=1/(1-x^2)\ge1$ in the interior. Continuity gives strong
+convexity on the closed interval, and all choices are interior for finite
+scores. Within each block collect the two offsets in $b$. Let $u$ denote
+the block of scores translated by $b$, so $u_0=b$ with actual scores zero.
+Choose $b\ne0$ sufficiently small. Locally, the block mean is $\phi(u)=\nabla H(u)$ with
+\[
+ H(u)=\tfrac12\norm u^2
+ \quad\text{or}\quad
+ H(u)=\log\cosh u_1+\log\cosh u_2 .
+\]
+Thus $\phi(u)$ is $u$ or componentwise $\tanh u$.
+For the quadratic case we work inside the unit ball, where clipping
+is inactive. Write
+\[
+ B(u)=\norm{\phi(u)}^{d-1}J\phi(u),\qquad \ip{\nabla H(u)}{B(u)}=0 .
+\]
+Diagonal symmetry and the convex model (15) of \cite{legacci} now give
+the recursion below with $w_{-1}=u_0$.
+\begin{equation}\label{eq:history}
+ w_n=u_n+\eta\big(\lambda B(u_n)+(1-\lambda)B(w_{n-1})\big),
+ \qquad u_{n+1}=u_n+\eta B(w_n).
+\end{equation}
+In particular $\lambda=0$ reuses the previous leading payoff, including
+the prescribed initial half-step.
+
+\paragraph{Controlling the previous leading state.}
+Put $r=\norm{u_n}$, $e=\eta r^{d-1}$ and suppose
+\begin{equation}\label{eq:inv}
+ 0<r\le\delta,\qquad \norm{w_{n-1}-u_n}\le e r .
+\end{equation}
+All estimates below are uniform in $\lambda$. In the ball of radius
+$2r$ about zero, $\phi(v)=v+O(\norm v^3)$,
+$\nabla^2 H(v)=I+O(r^2)$ and $\norm{\mathrm{D}B(v)}=O(r^{d-1})$.
+These follow by differentiation, since $d-1$ is even.
+Here and below $\delta$ is chosen small for fixed $d,\eta$.
+By \eqref{eq:history} and the derivative bound, writing $u=u_n$,
+$w=w_n$, $u'=u_{n+1}$, we have
+\begin{align*}
+ w-u &=\eta B(u)+O(e^2r),&
+ \norm{w-u}&=er\big(1+O(r^2+e)\big),\\
+ u'-w&=O(e^2r),&
+ \norm{u'}&=r(1+O(e)).
+\end{align*}
+Indeed, the first line uses $\norm{B(u)}=\norm{\phi(u)}^d$ and gives
+$\norm w\le2r$, allowing the derivative bound to be applied again for
+the second line. In particular $\norm{u'}\ge r/2$ and,
+by decreasing $\delta$, $\norm{u'-w}\le\eta\norm{u'}^d$.
+This propagates the history condition.
+
+\paragraph{Energy loss and confinement.}
+Let $L(v,w)=H(v)-H(w)-\ip{\nabla H(w)}{v-w}$.
+Orthogonality at the leading point gives the exact identity
+\[
+ H(u')-H(u)=L(u',w)-L(u,w).
+\]
+For both remainders the segments are inside the ball of radius $2r$
+for small enough $\delta$. Taylor's formula gives
+$2L(v,w)=\norm{v-w}^2(1+O(r^2))$ on these segments. Consequently
+\begin{equation}\label{eq:energy}
+ 2H(u)-2H(u')=\eta^2 r^{2d}\big(1+O(r^2+e)\big).
+\end{equation}
+Choose $2\delta<1$ and the error in \eqref{eq:energy} at most $1/2$ in
+absolute value. Take $0<\norm b<\delta$ with
+$H(b)<\min_{\delta\le\norm v\le2\delta} H(v)$, possible by positivity
+away from zero. The initial history condition holds. Each step has
+$\norm{u'}\le2r$ and lowers $H$, so $\norm{u'}<\delta$. By induction
+\eqref{eq:inv} holds forever, all local choice formulas are exact, and
+summability of $r^{2d}$ gives $r\to0$.
+
+\paragraph{Rate.}
+Set $E_n=2H(u_n)$. We have $E_n=r^2(1+O(r^2))$ and
+$E_n-E_{n+1}\sim\eta^2 E_n^d$. Hence $E_{n+1}/E_n\to1$.
+The mean value theorem applied to $v^{-(d-1)}$ gives
+\[
+ E_{n+1}^{-(d-1)}-E_n^{-(d-1)}\longrightarrow (d-1)\eta^2.
+\]
+Averaging and using $\norm{\phi(u_n)}\sim\norm{\phi(w_n)}\sim r$
+proves both claims by Lemma~\ref{lem:highdist}. This proves
+Theorem~\ref{thm:family}. \hfill$\square$
+
+\begin{corollary}
+There is no exponent $\gamma>0$ for which all finite harmonic games
+and admissible \FTRL\ runs have last-iterate distance $O(n^{-\gamma})$,
+even allowing instance-dependent constants.
+\end{corollary}
+\begin{proof}
+Choose $k>1/(4\gamma)$ in Theorem~\ref{thm:family}.
+\end{proof}
+
+\section{Verification and scope}
+
+The accompanying Lean 4 development uses real signed means and scalar
+antisymmetric scores. It proves the harmonic identity, a Lipschitz
+bound, the quadratic curvature identity, the learning-rate inequality,
+the Nash characterization, and exact nearest-equilibrium distances.
+It verifies the zero-score run by the maximizing inequalities of the
+choice map, proves \eqref{eq:bounds}, and excludes even an eventual
+geometric bound on squared distance with a new equilibrium witness at
+each time. It also proves independence of each field coordinate from the player's
+own sign and verifies the sixfold independent mixed extension.
+The asymptotic constant, gap consequences and the higher-order family
+are proved in this paper. The exact verifier also reconstructs the
+field from all 64 pure profiles and checks the polynomial inequalities
+by nonnegative Bernstein coefficients.
+
+\paragraph{Acknowledgment.}
+This independent research draft and its verification artifacts were
+prepared with AI assistance. The author attribution and release metadata
+are provisional pending author review.
+
+\begin{thebibliography}{2}
+\bibitem{legacci}
+D. Legacci, P. Mertikopoulos, C. Papadimitriou, G. Piliouras and
+B. Pradelski.
+\href{https://doi.org/10.52202/079017-3931}{No-Regret Learning in
+Harmonic Games: Extrapolation in the Face of Conflicting Interests}.
+\emph{Advances in Neural Information Processing Systems} 37 (2024),
+123637--123674.
+\href{https://proceedings.neurips.cc/paper_files/paper/2024/file/df5a8051be8bf4eaaabceb67c6d48332-Paper-Conference.pdf\#page=10}{Proceedings PDF, \S5}.
+
+\bibitem{laz}
+J. Lazarsfeld, A. Barakat, J. Abernethy, V. Muthukumar, G. Piliouras,
+A. Wibisono and J. Ziani.
+\emph{Linear Last-Iterate Convergence Rates for Optimistic Learning
+in Harmonic Games}. \href{https://arxiv.org/abs/2610.18560v1}{arXiv:2610.18560v1}
+(2026).
+\end{thebibliography}
+\end{document}
