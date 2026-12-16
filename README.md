@@ -1,5 +1,7 @@
 # Polynomial Last-Iterate Convergence in Harmonic Games
 
+[GitHub release v1.0.0](https://github.com/zianyan233/harmonic-games-sublinear-ftrl-plus/releases/tag/v1.0.0) · [Zenodo archive (version DOI)](https://doi.org/10.5281/zenodo.25277085)
+
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1-4B5563)](lean/lean-toolchain)
 [![MIT](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 [![CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey)](LICENSE)
