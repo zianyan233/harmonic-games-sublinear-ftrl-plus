@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern}
 \usepackage[expansion=false]{microtype}
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{174665}
@@ -27,7 +28,7 @@
 \newcommand{\FTRL}{\textup{FTRL}\textsuperscript{+}}
 \title{\vspace{-2.1em}\color{ink}\bfseries Polynomial Last-Iterate Convergence\\in Harmonic Games}
 \author{Yuanhongde Wang\\[-2pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
-\date{\small Independent preprint \quad $\cdot$ \quad 15 December 2026}
+\date{\small Independent preprint \quad $\cdot$ \quad 16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -233,7 +234,8 @@ stationarity map there is zero on a space of positive dimension.
 Equivalently, along the diagonal the payoff residual is of order $r^3$
 while even the distance to the closest equilibrium is $r$.
 This is precisely where a first-order error bound breaks down.
-The example is outside the nonsingular setting of \cite{laz}.
+Thus Assumption 5 of \cite{laz} fails: this example does not contradict
+its conditional linear-rate theorem.
 
 \section{Arbitrarily small polynomial exponents}\label{sec:family}
 
@@ -395,14 +397,17 @@ geometric bound on squared distance with a new equilibrium witness at
 each time. It also proves independence of each field coordinate from the player's
 own sign and verifies the sixfold independent mixed extension.
 The asymptotic constant, gap consequences and the higher-order family
-are proved in this paper. The exact verifier also reconstructs the
+are proved on paper, not in Lean. The exact verifier reconstructs the
 field from all 64 pure profiles and checks the polynomial inequalities
 by nonnegative Bernstein coefficients.
 
 \paragraph{Acknowledgment.}
-This independent research draft and its verification artifacts were
-prepared with AI assistance. The author attribution and release metadata
-are provisional pending author review.
+AI tools assisted with the construction and proofs, writing, formalization,
+verification and internal review. This is an independent preprint, not an
+externally peer-reviewed article. No claim of priority is made.
+The manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0};
+the code and verification data use the MIT license.
 
 \begin{thebibliography}{2}
 \bibitem{legacci}

@@ -1,0 +1,26 @@
+{
+  "title": "Polynomial Last-Iterate Convergence in Harmonic Games",
+  "description": "<p>Extra-Step FTRL in a six-player binary harmonic game approaches the entire Nash set at rate n^(-1/4), with total deviation gain of order n^(-3/4). This disproves the unrestricted linear-rate conjecture. A family with 4k+2 players realizes every distance exponent 1/(4k) for positive integers k.</p><p>Source: Legacci et al., NeurIPS 2024, section 5, p. 10. The example leaves qualitative convergence intact. Its reachable equilibrium has a singular effective Jacobian, so it does not contradict the conditional linear-rate theorem of Lazarsfeld et al. (arXiv:2610.18560v1).</p><p>Mixed open licenses: MIT for code and verification data, CC BY 4.0 for the manuscript and original exposition. See LICENSE. Other (Open) is a record-level label, not a new license grant.</p><p>Lean 4.33.1 verifies the six-player game and trajectory, all-time two-sided distance bounds and failure of geometric convergence. The asymptotic equivalent, gap estimates and higher-order family are proved in the manuscript, not in Lean. AI tools assisted with the construction and proofs, drafting, formalization, verification and internal review. This was not external peer review.</p>",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "other-open",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.52202/079017-3931",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.18560v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

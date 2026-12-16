@@ -5,12 +5,14 @@
 [![CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--0915--1481-A6CE39)](https://orcid.org/0009-0002-0915-1481)
 
-**Yuanhongde Wang** · Independent preprint · 15 December 2026  
-[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source question](TARGET.md) · [Adversarial review](REVIEW.md) · [Verification status](STATUS.md)
+**Yuanhongde Wang** · Independent preprint · 16 December 2026  
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Problem source](TARGET.md) · [Adversarial review](REVIEW.md) · [Verification status](STATUS.md)
 
 **The linear-rate conjecture is false.** Six players with two actions each give a uniform harmonic game in which Extra-Step FTRL approaches the Nash set at rate $n^{-1/4}$. The sum of unilateral deviation gains decays at rate $n^{-3/4}$.
 
 Legacci, Mertikopoulos, Papadimitriou, Piliouras and Pradelski conjectured a linear rate for extrapolated FTRL in [NeurIPS 2024, §5, p. 10](https://proceedings.neurips.cc/paper_files/paper/2024/file/df5a8051be8bf4eaaabceb67c6d48332-Paper-Conference.pdf#page=10). The example satisfies the hypotheses of their convergence theorem. The field has a singular zero at the selected equilibrium, outside the nondegeneracy hypothesis of [Lazarsfeld et al., Assumption 5](https://arxiv.org/abs/2610.18560v1).
+
+The counterexample concerns the rate only. It does not challenge qualitative Nash convergence, regret guarantees or the conditional linear-rate theorem.
 
 ## The example
 
@@ -41,17 +43,19 @@ $$
 
 ## Reproduce
 
-Run the following from the repository root. Python 3.12 with SymPy 1.14.0, Lean 4.33.1 with Mathlib v4.33.1, and pdfLaTeX were used.
+Run the following from the repository root. The checks use Python 3.12 with SymPy 1.14.0, Lean 4.33.1 with Mathlib v4.33.1, and pdfLaTeX. On a fresh checkout, fetch the pinned dependencies and Mathlib cache first.
 
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify.py | diff -u verify.log -
+python3 verification/verify.py --emit | diff -u verification/game.csv -
+(cd lean && lake exe cache get)
 bash lean/build.sh
 (cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
 ```
 
-The Lean script uses `flock` on `/tmp/math-sprint-lean-build.lock`, fetches the required Mathlib cache on a fresh installation, and records the output of `lake build HarmonicRates`. The manifest pins the dependency revisions. The main theorem is `HarmonicRates.counterexample`. The verifier also supports `--emit` to regenerate the payoff table on standard output.
+The Lean script rebuilds the proof module, checks all 13 declarations in [Probe.lean](lean/Probe.lean) against the recorded axiom report and fails on warnings. The main theorem is `HarmonicRates.counterexample`. The proof and probes use the pinned dependency revisions in the Lake manifest. To check the distributed files before rebuilding, run `sha256sum -c SHA256SUMS`.
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE). Code and verification data use MIT. The manuscript and original prose use CC BY 4.0. This is an AI-assisted research draft pending author review.
+See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE). Code and verification data use MIT. The manuscript and original prose use CC BY 4.0. AI tools assisted with the construction and proofs, drafting, formalization, verification and internal review. This was not external peer review. No priority claim is made.

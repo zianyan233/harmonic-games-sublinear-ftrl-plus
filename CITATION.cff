@@ -7,9 +7,9 @@ authors:
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
 version: "1.0.0"
-license:
-  - MIT
-  - CC-BY-4.0
+date-released: "2026-12-16"
+repository-code: "https://github.com/zianyan233/harmonic-games-sublinear-ftrl-plus"
+license: MIT
 keywords:
   - harmonic games
   - last-iterate convergence
@@ -23,4 +23,6 @@ preferred-citation:
       given-names: Yuanhongde
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
-  notes: "Independent preprint, 15 December 2026."
+  license: CC-BY-4.0
+  url: "https://github.com/zianyan233/harmonic-games-sublinear-ftrl-plus/blob/main/paper/main.pdf"
+  notes: "Independent preprint, 16 December 2026."

@@ -1,11 +1,14 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.NormNum
 
 /-!
 # A six-player harmonic game with polynomial last-iterate convergence
@@ -15,6 +18,7 @@ Binary strategies are signed means. A scalar d encodes the payoff vector
 The index n counts completed updates, starting from zero scores.
 -/
 
+@[expose] public section
 noncomputable section
 
 namespace HarmonicRates
@@ -430,19 +434,5 @@ theorem opponents_only (a b c : Plane) (t : ℝ) :
     (field (a,b,(t,c.2))).2.2.1 = (field (a,b,c)).2.2.1 ∧
     (field (a,b,(c.1,t))).2.2.2 = (field (a,b,c)).2.2.2 :=
   ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
-
-#print axioms mixed_extension
-#print axioms opponents_only
-#print axioms harmonic
-#print axioms nash_iff
-#print axioms lipschitz
-#print axioms stepsize
-#print axioms convexity
-#print axioms actual_run
-#print axioms recurrence
-#print axioms distance
-#print axioms clock_bounds
-#print axioms not_geometric
-#print axioms counterexample
 
 end HarmonicRates
